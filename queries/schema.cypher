@@ -1,0 +1,19 @@
+CREATE CONSTRAINT user_id_unique IF NOT EXISTS
+FOR (u:User)
+REQUIRE u.id IS UNIQUE;
+
+CREATE CONSTRAINT skill_name_unique IF NOT EXISTS
+FOR (s:Skill)
+REQUIRE s.name IS UNIQUE;
+
+CREATE CONSTRAINT role_name_unique IF NOT EXISTS
+FOR (r:Role)
+REQUIRE r.name IS UNIQUE;
+
+CREATE CONSTRAINT company_name_unique IF NOT EXISTS
+FOR (c:Company)
+REQUIRE c.name IS UNIQUE;
+
+CREATE CONSTRAINT project_name_unique IF NOT EXISTS
+FOR (p:Project)
+REQUIRE p.name IS UNIQUE;
