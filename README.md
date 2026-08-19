@@ -121,4 +121,74 @@ Relationships include:
                  ┌──────────────┐
                  │    Skill     │
                  └──────────────┘
-                 
+---
+
+
+### 1. Clone the repository
+
+```bash
+git clone https://github.com/jakkalaswamy/CareerGraph.git
+cd CareerGraph
+
+### 2. Create a virtual environment
+
+```bash
+python -m venv .venv
+
+### 3. Activate the virtual environment
+
+```powershell
+.venv\Scripts\Activate.ps1
+
+### 4. Install dependencies
+
+```bash
+pip install -r backend/requirements.txt
+
+### 5. Configure environment variables
+
+Create a `.env` file in the project root:
+
+```env
+COGNODB_URI=your_cognodb_uri
+COGNODB_USERNAME=your_cognodb_username
+COGNODB_PASSWORD=your_cognodb_password
+
+### 6. Run the backend
+
+```bash
+python -m uvicorn backend.app.main:app --reload
+
+The API will be available at:
+
+http://127.0.0.1:8000
+
+API documentation:
+
+http://127.0.0.1:8000/docs
+
+---
+
+## API Endpoints
+
+| Endpoint | Description |
+|---|---|
+| `GET /` | Check whether the API is running |
+| `GET /health` | Check database connection |
+| `GET /roles` | Get all career roles |
+| `GET /match/{user_name}` | Match user skills with career roles |
+| `GET /recommend/{user_name}` | Get the best career recommendation |
+| `GET /recommendations/{user_name}` | Get all career recommendations |
+| `GET /roadmap/{user_name}/{role_name}` | Generate a learning roadmap |
+| `GET /graph-insights/{user_name}` | Get graph-based career insights |
+
+---
+
+## Future Scope
+
+- AI-based career recommendations
+- Resume skill extraction
+- Personalized learning paths
+- More career roles and skills
+- Job recommendation integration
+- Advanced graph-based career analysis
